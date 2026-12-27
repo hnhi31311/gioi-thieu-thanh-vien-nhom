@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giới thiệu thành viên nhóm</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Header / Hero Section -->
+    <header class="bg-white border-b border-slate-200 relative overflow-hidden">
+        <!-- Decorative Background Elements -->
+        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-500"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24 text-center relative z-10">
+            <span class="inline-block py-1 px-3 rounded-full bg-indigo-50 text-indigo-600 text-sm font-semibold mb-4 tracking-wide">
+                Giới thiệu thành viên nhóm
+            </span>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight mb-6">
+                Giới thiệu thành viên nhóm
+            </h1>
+            <p class="max-w-2xl mx-auto text-base sm:text-lg text-slate-600 leading-relaxed">
+                Tập hợp những người con gái xinh đẹp, chu đáo và dịu dàng. Chúng tôi cùng nhau xây dựng nên trang một trang web để giới thiệu từng thành viên.
+           </p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
+        
+        <!-- Filter Bar -->
+        <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-12" id="filter-container">
+            <button onclick="filterTeam('Tất cả')" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 bg-indigo-600 text-white shadow-md shadow-indigo-200" data-filter="Tất cả">
+                Tất cả (6)
+            </button>
+            <button onclick="filterTeam('Quản lý')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 bg-white text-slate-600 hover:bg-indigo-50 hover:text-indigo-600 border border-slate-200" data-filter="Quản lý">
+                Quản lý
+            </button>
+            <button onclick="filterTeam('Kỹ thuật')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 bg-white text-slate-600 hover:bg-indigo-50 hover:text-indigo-600 border border-slate-200" data-filter="Kỹ thuật">
+                Kỹ thuật
+            </button>
+            <button onclick="filterTeam('Thiết kế')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 bg-white text-slate-600 hover:bg-indigo-50 hover:text-indigo-600 border border-slate-200" data-filter="Thiết kế">
+                Thiết kế
+            </button>
+        </div>
+
+        <!-- Team Grid (1 col mobile, 2 cols tablet, 3 cols desktop) -->
+        <div id="team-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            <!-- Member cards will be injected here via JavaScript -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-slate-500 text-sm">
+            <p>&copy; 2026 Nhóm của chúng mình. Thiết kế bởi các thành viên.</p>
+        </div>
+    </footer>
+
+    <!-- Modal Pop-up for Member Details -->
+    <div id="member-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 opacity-0 transition-opacity duration-300" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <!-- Backdrop -->
+        <div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity" onclick="closeModal()"></div>
+
+        <!-- Modal Content Panel -->
+        <div id="modal-panel" class="relative bg-white rounded-3xl shadow-2xl w-full max-w-2xl overflow-hidden transform scale-95 transition-transform duration-300 max-h-[90vh] flex flex-col">
+            <!-- Close Button -->
+            <button onclick="closeModal()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/80 hover:bg-white text-slate-600 hover:text-slate-900 flex items-center justify-center shadow-sm transition-all duration-200 focus:outline-none">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <!-- Modal Header Banner -->
+            <div id="modal-banner" class="h-16 sm:h-20 bg-gradient-to-r from-indigo-500 to-blue-500 relative flex-shrink-0"></div>
+
+            <!-- Modal Body (Scrollable if content is tall) -->
+<div class="px-6 sm:px-8 pt-6 pb-8 overflow-y-auto">
+    <!-- Avatar & Name (nằm hẳn dưới phần màu xanh) -->
+    <div class="mb-6 flex flex-col sm:flex-row sm:items-center gap-4">
+        <img id="modal-avatar" src="" alt="Avatar" class="w-24 h-24 rounded-2xl border-2 border-slate-100 shadow-md object-cover bg-slate-100 flex-shrink-0">
+        <div>
+            <span id="modal-department" class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-600 mb-1.5"></span>
+            <h2 id="modal-name" class="text-2xl sm:text-3xl font-bold text-slate-900 leading-tight"></h2>
+            <p id="modal-role" class="text-indigo-600 font-medium mt-0.5"></p>
+        </div>
+    </div>
+
+    <!-- Biography -->
+    <div class="mb-6">
+        <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider mb-2">Tiểu sử & Kinh nghiệm</h3>
+        <p id="modal-bio" class="text-slate-600 text-sm sm:text-base leading-relaxed"></p>
+    </div>
+
+    <!-- Social Links & Action -->
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-slate-100">
+        <div id="modal-socials" class="flex items-center gap-3">
+            <!-- Social icons injected here -->
+        </div>
+        <button onclick="closeModal()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium transition-colors">
+                        Đóng cửa sổ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dữ liệu 6 thành viên
+        const teamMembers = [
+            {
+                id: 1,
+                name: "Hoàng Hà Nhi",
+                role: " Thành viên nhóm( trưởng nhóm ).",
+                department: "Quản lý",
+                avatar: "https://drive.google.com/thumbnail?id=1gX1nKalqQIBJhpkagJ2acXrkbC5si6wh",
+                bannerColor: "from-indigo-600 to-blue-500",
+                shortDesc: "Phân công nhiệm vụ cho nhóm, sửa lại bài.",
+                bio: "Là một tâm hồn yêu tự do, đam mê xê dịch, thích đi chơi, du lịch và khám phá những món ăn ngon. Châm ngôn sống là đi đâu cũng được, miễn là vui và tài khoản luôn rủng rỉnh tiền!.",
+                socials: { facebook:"https://www.facebook.com/share/1Jb65BXwDc/?mibextid=wwXIfr " }
+            },
+            {
+                id: 2,
+                name: " Hoàng Thị Thu Hoài",
+                role: "Thành viên nhóm( phó nhóm ).",
+                department: "Quản lý",
+                avatar: "https://drive.google.com/thumbnail?id=1WLv2VKR5hkV4MmLHD4qC4vvBdx_X67Xj",
+                bannerColor: "from-sky-500 to-indigo-500",
+                shortDesc: "Thu thập dữ liệu, cần thiết cho bài.",
+                bio: "Là người có sở thích khá đa dạng: từ xem phim, đọc truyện, thưởng thức đồ ăn ngon đến chơi thể thao và du lịch. Luôn tò mò, ham học hỏi, thích khám phá những điều mới mẻ và trải nghiệm cuộc sống theo cách riêng.",
+                socials: { facebook:"https://www.facebook.com/share/1KeqQnNCaw/?mibextid=wwXIfr" }
+            },
+            {
+                id: 3,
+                name: " Nông Thị Hoàng Giang ",
+                role: " Thành viên nhóm.",
+                department: "Thiết kế",
+                avatar: "https://drive.google.com/thumbnail?id=1Q6jPcj0YKfYknT3nfvOxGhhvO-egZKWe",
+                bannerColor: "from-violet-500 to-purple-500",
+                shortDesc: "Tổng hợp lại nội dung.",
+                bio: "Là người năng động, chăm chỉ và luôn yêu thích việc học hỏi. Ngoài học tập còn đam mê du lịch, mua sắm và thể thao. Một tinh thần ham khám phá, thích trải nghiệm và không ngừng phát triển bản thân!.",
+                socials: { facebook:"https://www.facebook.com/share/1CgGXoVjz8/?mibextid=wwXIfr" }
+            },
+            {
+                id: 4,
+                name: " Mai Phương Thùy ",
+                role: " Thành viên nhóm.",
+                department: "Kỹ thuật",
+                avatar: "https://drive.google.com/thumbnail?id=1KPmMIyJrb26DaSNrkloz5rhRbgiz9bBN",
+                bannerColor: "from-blue-600 to-cyan-500",
+                shortDesc: "Tìm hiểu bài làm, tìm nội dung.",
+                bio: "Sở hữu tâm hồn nghệ thuật với niềm đam mê ca hát, diễn xuất và chụp ảnh. Bên cạnh đó còn có sở thích ăn ngon, ngủ kĩ, học hành chăm chỉ và đặc biệt không thể thiếu niềm yêu thích với tiền!.",
+              socials: { facebook:"https://www.facebook.com/share/1ACqFfNHoL/?mibextid=wwXIfr" }
+            },
+            {
+                id: 5,
+                name: "Đồng Thị Hoàng Diệu",
+                role: " Thành viên nhóm.",
+                department: "Thiết kế",
+                avatar: "https://drive.google.com/thumbnail?id=1euk59iBk-AOxBU3T09B_trSG4fIJoD_T",
+                bannerColor: "from-pink-500 to-rose-500",
+                shortDesc: "Tìm hiểu, thu thập dữ liệu.",
+                bio: "Một người yêu thích cuộc sống hưởng thụ: thích tiền, mê đồ ăn ngon, thích nghe nhạc và đặc biệt coi giấc ngủ là chân ái. Cuộc sống lý tưởng là có đồ ăn ngon, nhạc hay và một chiếc giường êm ái!.",
+                socials: { facebook:"https://www.facebook.com/share/1CVJt5ThkV/?mibextid=wwXIfr" 
+}
+            },
+            {
+                id: 6,
+                name: "Ma Hà Linh",
+                role: " Thành viên nhóm.",
+                department: "Kỹ thuật",
+                avatar: "https://drive.google.com/thumbnail?id=1yxaBnllzs6q6YgiIp4rjnt8BCvVmVBhs",
+                bannerColor: "from-teal-500 to-emerald-500",
+                shortDesc: "Tìm kiếm thông tin thành viên, sửa lại thông tin.",
+                bio: "Là người có niềm đam mê đặc biệt với trai đẹp. Ngoài ra còn thích lướt TikTok, ca hát, ăn uống và muốn có nhiều tiền. Một người có trái tim nhiều sở thích và ước mơ tài chính lớn lao!.",
+                socials: { facebook:"https://www.facebook.com/share/1FYAmqN5jp/?mibextid=wwXIfr" }
+            }
+        ];
+
+        // Lấy các phần tử DOM
+        const teamGrid = document.getElementById('team-grid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const modal = document.getElementById('member-modal');
+        const modalPanel = document.getElementById('modal-panel');
+
+        // Hàm tạo HTML cho icon mạng xã hội
+        function renderSocialIcons(socials, sizeClass = "w-9 h-9 text-sm") {
+            let html = '';
+            if (socials.linkedin) {
+                html += `<a href="${socials.linkedin}" onclick="event.stopPropagation()" class="${sizeClass} rounded-full bg-slate-100 hover:bg-indigo-600 text-slate-600 hover:text-white flex items-center justify-center transition-colors duration-200" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>`;
+            }
+            if (socials.github) {
+                html += `<a href="${socials.github}" onclick="event.stopPropagation()" class="${sizeClass} rounded-full bg-slate-100 hover:bg-slate-900 text-slate-600 hover:text-white flex items-center justify-center transition-colors duration-200" title="GitHub"><i class="fa-brands fa-github"></i></a>`;
+            }
+            if (socials.dribbble) {
+                html += `<a href="${socials.dribbble}" onclick="event.stopPropagation()" class="${sizeClass} rounded-full bg-slate-100 hover:bg-pink-500 text-slate-600 hover:text-white flex items-center justify-center transition-colors duration-200" title="Dribbble"><i class="fa-brands fa-dribbble"></i></a>`;
+            }
+            if (socials.facebook) {
+                html += `<a href="${socials.facebook}" onclick="event.stopPropagation()" class="${sizeClass} rounded-full bg-slate-100 hover:bg-blue-600 text-slate-600 hover:text-white flex items-center justify-center transition-colors duration-200" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>`;
+            }
+            if (socials.email) {
+                html += `<a href="mailto:${socials.email}" onclick="event.stopPropagation()" class="${sizeClass} rounded-full bg-slate-100 hover:bg-indigo-500 text-slate-600 hover:text-white flex items-center justify-center transition-colors duration-200" title="Email"><i class="fa-regular fa-envelope"></i></a>`;
+            }
+            return html;
+        }
+
+        // Hàm hiển thị danh sách thành viên ra lưới
+        function renderTeam(members) {
+            teamGrid.innerHTML = '';
+            
+            members.forEach(member => {
+                const card = document.createElement('div');
+                card.className = 'group bg-white rounded-3xl p-6 border border-slate-200/80 shadow-sm hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col cursor-pointer relative overflow-hidden';
+                card.onclick = () => openModal(member.id);
+
+                card.innerHTML = `
+                    <!-- Top accent line on hover -->
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r ${member.bannerColor} opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    
+                    <div class="flex items-start justify-between mb-5">
+                        <div class="relative">
+                            <img src="${member.avatar}" alt="${member.name}" class="w-20 h-20 rounded-2xl object-cover shadow-md group-hover:scale-105 transition-transform duration-300 bg-slate-100" onerror="this.src='https://placehold.co/400x400/e2e8f0/475569?text=User'">
+                        </div>
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 group-hover:bg-indigo-50 group-hover:text-indigo-600 transition-colors">
+                            ${member.department}
+                        </span>
+                    </div>
+
+                    <div class="mb-4 flex-grow">
+                        <h3 class="text-xl font-bold text-slate-900 group-hover:text-indigo-600 transition-colors mb-1">
+                            ${member.name}
+                        </h3>
+                        <p class="text-sm font-medium text-indigo-600 mb-3">
+                            ${member.role}
+                        </p>
+                        <p class="text-slate-600 text-sm leading-relaxed">
+                            ${member.shortDesc}
+                        </p>
+                    </div>
+
+                    <div class="pt-5 border-t border-slate-100 flex items-center justify-between mt-auto">
+                        <div class="flex items-center gap-2">
+                            ${renderSocialIcons(member.socials, "w-8 h-8 text-xs")}
+                        </div>
+                        <button class="text-sm font-semibold text-indigo-600 hover:text-indigo-800 flex items-center gap-1.5 group/btn">
+                            <span>Xem chi tiết</span>
+                            <i class="fa-solid fa-arrow-right text-xs transform group-hover/btn:translate-x-1 transition-transform"></i>
+                        </button>
+                    </div>
+                `;
+                teamGrid.appendChild(card);
+            });
+        }
+
+        // Hàm lọc thành viên theo bộ phận
+        function filterTeam(department) {
+            // Cập nhật trạng thái nút active
+            filterBtns.forEach(btn => {
+                if (btn.getAttribute('data-filter') === department) {
+                    btn.className = 'filter-btn active px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 bg-indigo-600 text-white shadow-md shadow-indigo-200';
+                } else {
+                    btn.className = 'filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-200 bg-white text-slate-600 hover:bg-indigo-50 hover:text-indigo-600 border border-slate-200';
+                }
+            });
+
+            // Lọc dữ liệu
+            if (department === 'Tất cả') {
+                renderTeam(teamMembers);
+            } else {
+                const filtered = teamMembers.filter(m => m.department === department);
+                renderTeam(filtered);
+            }
+        }
+
+        // Hàm mở Modal chi tiết thành viên
+        function openModal(id) {
+            const member = teamMembers.find(m => m.id === id);
+            if (!member) return;
+
+            // Đổ dữ liệu vào Modal
+            document.getElementById('modal-banner').className = `h-16 sm:h-20 bg-gradient-to-r ${member.bannerColor} relative flex-shrink-0`;
+            document.getElementById('modal-avatar').src = member.avatar;
+            document.getElementById('modal-department').textContent = member.department;
+            document.getElementById('modal-name').textContent = member.name;
+            document.getElementById('modal-role').textContent = member.role;
+           document.getElementById('modal-bio').textContent = member.bio;
+
+            // Đổ mạng xã hội
+            document.getElementById('modal-socials').innerHTML = renderSocialIcons(member.socials, "w-10 h-10 text-base");
+
+            // Hiển thị Modal với hiệu ứng mượt
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden'; // Khóa cuộn trang nền
+
+            // Trigger reflow để chạy transition
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalPanel.classList.remove('scale-95');
+                modalPanel.classList.add('scale-100');
+            }, 10);
+        }
+
+        // Hàm đóng Modal
+        function closeModal() {
+            modal.classList.add('opacity-0');
+            modalPanel.classList.remove('scale-100');
+            modalPanel.classList.add('scale-95');
+            document.body.style.overflow = ''; // Mở lại cuộn trang nền
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300);
+        }
+
+        // Đóng modal khi nhấn phím Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+
+        // Khởi chạy lần đầu
+        renderTeam(teamMembers);
+    </script>
+</body>
+</html>
